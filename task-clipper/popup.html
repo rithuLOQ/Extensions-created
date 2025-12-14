@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Clipper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>📋 Task Clipper</h1>
+        <label class="theme-toggle">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="theme-slider">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-icon">☀️</span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Task Creation Form -->
+    <section id="task-form-section" class="task-section">
+      <h2>Create Task</h2>
+      <div class="form-group">
+        <label>Task Title</label>
+        <input type="text" id="task-title" class="input" placeholder="Task title">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="task-description" class="input" rows="3" placeholder="Task description"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select id="task-service" class="input"></select>
+      </div>
+      <div class="form-group">
+        <label>Due Date (optional)</label>
+        <input type="date" id="task-due-date" class="input">
+      </div>
+      <div class="form-group">
+        <button id="create-task-btn" class="btn btn-primary">Create Task</button>
+      </div>
+      <div id="task-result" class="task-result"></div>
+    </section>
+
+    <!-- Service Configuration -->
+    <section class="settings-section collapsible-section">
+      <div class="section-header" id="services-header">
+        <h2>Configure Services</h2>
+        <button class="collapse-toggle" aria-label="Toggle services">
+          <span class="arrow-icon">▶</span>
+        </button>
+      </div>
+      <div class="section-content" id="services-content">
+        <div id="services-list" class="services-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

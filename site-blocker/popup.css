@@ -1,0 +1,851 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Light theme colors */
+  --bg-gradient-start: #667eea;
+  --bg-gradient-end: #764ba2;
+  --container-bg: #ffffff;
+  --section-bg: #f8f9fa;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #667eea;
+  --primary-color: #667eea;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  /* Button colors matching UI */
+  --btn-primary: #667eea;
+  --btn-primary-hover: #5568d3;
+  --btn-primary-glow: rgba(102, 126, 234, 0.5);
+  --btn-secondary: #6c757d;
+  --btn-secondary-hover: #5a6268;
+  --btn-secondary-glow: rgba(108, 117, 125, 0.4);
+  --btn-danger: #e74c3c;
+  --btn-danger-hover: #c0392b;
+  --btn-danger-glow: rgba(231, 76, 60, 0.5);
+  --btn-small: #667eea;
+  --btn-small-hover: #5568d3;
+  --btn-small-glow: rgba(102, 126, 234, 0.4);
+}
+
+body.dark-mode {
+  /* Dark theme colors */
+  --bg-gradient-start: #1a1a2e;
+  --bg-gradient-end: #16213e;
+  --container-bg: #0f0f1e;
+  --section-bg: #1a1a2e;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+  --border-color: #667eea;
+  --primary-color: #667eea;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  /* Button colors for dark mode */
+  --btn-primary: #667eea;
+  --btn-primary-hover: #7a8ef0;
+  --btn-primary-glow: rgba(102, 126, 234, 0.6);
+  --btn-secondary: #5a6268;
+  --btn-secondary-hover: #6c757d;
+  --btn-secondary-glow: rgba(90, 98, 104, 0.5);
+  --btn-danger: #e74c3c;
+  --btn-danger-hover: #ff5a4a;
+  --btn-danger-glow: rgba(231, 76, 60, 0.6);
+  --btn-small: #667eea;
+  --btn-small-hover: #7a8ef0;
+  --btn-small-glow: rgba(102, 126, 234, 0.5);
+}
+
+body {
+  width: 400px;
+  min-height: 500px;
+  font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  background: var(--container-bg);
+  min-height: 500px;
+  padding: 20px;
+  transition: background 0.3s ease;
+}
+
+header {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--border-color);
+  transition: border-color 0.3s ease;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 24px;
+  color: var(--primary-color);
+  transition: color 0.3s ease;
+}
+
+section {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: var(--section-bg);
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.03);
+  border: 1px solid transparent;
+}
+
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(102, 126, 234, 0.1);
+  background: var(--section-bg);
+}
+
+section h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+/* Add Rule Section specific hover */
+.add-rule-section {
+  position: relative;
+}
+
+.add-rule-section:hover {
+  background: var(--section-bg);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(102, 126, 234, 0.15);
+}
+
+/* Collapsible Sections */
+.collapsible-section {
+  padding: 15px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0;
+  padding: 5px 0;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.collapse-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-primary);
+  font-size: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collapse-toggle:hover {
+  background: var(--section-bg);
+  transform: scale(1.1);
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 8px var(--btn-primary-glow);
+}
+
+.collapse-toggle:active {
+  transform: scale(0.95);
+}
+
+.arrow-icon {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 12px;
+  color: var(--primary-color);
+}
+
+.collapsible-section.expanded .arrow-icon {
+  transform: rotate(90deg);
+}
+
+.section-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin-top 0.3s ease;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.collapsible-section.expanded .section-content {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: 15px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid var(--shadow-color);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--container-bg);
+  color: var(--text-primary);
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.input[type="number"] {
+  width: 100px;
+  display: inline-block;
+}
+
+small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  transition: color 0.3s ease;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: white;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 0 0 0 rgba(102, 126, 234, 0);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.15),
+    0 6px 12px rgba(0, 0, 0, 0.1),
+    0 0 20px currentColor,
+    0 0 30px currentColor;
+}
+
+.btn:active {
+  transform: translateY(-1px) scale(1.02);
+  transition: all 0.1s ease;
+}
+
+.btn-primary {
+  background: var(--btn-primary);
+  color: white;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 0 15px var(--btn-primary-glow),
+    0 0 25px var(--btn-primary-glow);
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.15),
+    0 6px 12px rgba(0, 0, 0, 0.1),
+    0 0 25px var(--btn-primary-glow),
+    0 0 40px var(--btn-primary-glow),
+    0 0 60px var(--btn-primary-glow);
+}
+
+.btn-danger {
+  background: var(--btn-danger);
+  color: white;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 0 15px var(--btn-danger-glow),
+    0 0 25px var(--btn-danger-glow);
+}
+
+.btn-danger:hover {
+  background: var(--btn-danger-hover);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.15),
+    0 6px 12px rgba(0, 0, 0, 0.1),
+    0 0 25px var(--btn-danger-glow),
+    0 0 40px var(--btn-danger-glow),
+    0 0 60px var(--btn-danger-glow);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary);
+  color: white;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    0 0 12px var(--btn-secondary-glow),
+    0 0 20px var(--btn-secondary-glow);
+}
+
+.btn-secondary:hover {
+  background: var(--btn-secondary-hover);
+  box-shadow: 
+    0 10px 20px rgba(0, 0, 0, 0.15),
+    0 6px 12px rgba(0, 0, 0, 0.1),
+    0 0 20px var(--btn-secondary-glow),
+    0 0 35px var(--btn-secondary-glow),
+    0 0 50px var(--btn-secondary-glow);
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 12px;
+  background: var(--btn-small);
+  color: white;
+  box-shadow: 
+    0 3px 5px rgba(0, 0, 0, 0.1),
+    0 2px 3px rgba(0, 0, 0, 0.06),
+    0 0 10px var(--btn-small-glow),
+    0 0 18px var(--btn-small-glow);
+}
+
+.btn-small:hover {
+  background: var(--btn-small-hover);
+  box-shadow: 
+    0 8px 15px rgba(0, 0, 0, 0.15),
+    0 5px 10px rgba(0, 0, 0, 0.1),
+    0 0 18px var(--btn-small-glow),
+    0 0 30px var(--btn-small-glow),
+    0 0 45px var(--btn-small-glow);
+}
+
+.nuclear-section {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #ff6b6b 100%);
+  background-size: 200% 200%;
+  color: white;
+  filter: drop-shadow(0 8px 16px rgba(255, 107, 107, 0.4)) 
+          drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  animation: nuclearPulse 3s ease-in-out infinite;
+}
+
+.nuclear-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: nuclearRotate 8s linear infinite;
+  pointer-events: none;
+}
+
+.nuclear-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  animation: nuclearShine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nuclear-section:hover {
+  transform: translateY(-4px) scale(1.02);
+  filter: drop-shadow(0 12px 24px rgba(255, 107, 107, 0.5)) 
+          drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2))
+          drop-shadow(0 0 30px rgba(255, 107, 107, 0.6));
+  box-shadow: 
+    0 20px 40px rgba(255, 107, 107, 0.3),
+    0 10px 20px rgba(0, 0, 0, 0.2),
+    inset 0 0 30px rgba(255, 255, 255, 0.1);
+  animation: nuclearPulseHover 1.5s ease-in-out infinite;
+}
+
+/* Light mode: Change text to black on hover for better visibility */
+body:not(.dark-mode) .nuclear-section:hover {
+  color: #1a1a1a;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 240, 240, 0.95) 50%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+body:not(.dark-mode) .nuclear-section:hover h2 {
+  color: #1a1a1a;
+  text-shadow: 0 1px 2px rgba(255, 107, 107, 0.3);
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1), text-shadow 0.4s ease;
+}
+
+body:not(.dark-mode) .nuclear-section:hover .nuclear-status {
+  color: #1a1a1a;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 107, 107, 0.4);
+  text-shadow: 0 1px 2px rgba(255, 107, 107, 0.2);
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease, border-color 0.4s ease, text-shadow 0.4s ease;
+}
+
+body:not(.dark-mode) .nuclear-section:hover .nuclear-controls input[type="number"] {
+  color: #1a1a1a;
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(255, 107, 107, 0.5);
+  text-shadow: 0 1px 2px rgba(255, 107, 107, 0.2);
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease, border-color 0.4s ease, text-shadow 0.4s ease;
+}
+
+body:not(.dark-mode) .nuclear-section:hover .nuclear-controls input[type="number"]::placeholder {
+  color: rgba(26, 26, 26, 0.5);
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body:not(.dark-mode) .nuclear-section:hover .btn {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: text-shadow 0.4s ease;
+}
+
+@keyframes nuclearPulse {
+  0%, 100% {
+    box-shadow: 
+      0 8px 16px rgba(255, 107, 107, 0.3),
+      0 4px 8px rgba(0, 0, 0, 0.1),
+      inset 0 0 20px rgba(255, 255, 255, 0.05);
+  }
+  50% {
+    box-shadow: 
+      0 12px 24px rgba(255, 107, 107, 0.4),
+      0 6px 12px rgba(0, 0, 0, 0.15),
+      inset 0 0 30px rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes nuclearPulseHover {
+  0%, 100% {
+    box-shadow: 
+      0 20px 40px rgba(255, 107, 107, 0.4),
+      0 10px 20px rgba(0, 0, 0, 0.2),
+      inset 0 0 40px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    box-shadow: 
+      0 24px 48px rgba(255, 107, 107, 0.5),
+      0 12px 24px rgba(0, 0, 0, 0.25),
+      inset 0 0 50px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes nuclearRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nuclearShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%);
+  }
+  50% {
+    transform: translateX(100%) translateY(100%);
+  }
+  100% {
+    transform: translateX(-100%) translateY(-100%);
+  }
+}
+
+.nuclear-section h2 {
+  color: white;
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1), text-shadow 0.4s ease;
+}
+
+.nuclear-status {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  margin-bottom: 15px;
+  font-weight: 700;
+  font-size: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease, text-shadow 0.4s ease;
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.15),
+    0 3px 6px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.3px;
+  overflow: hidden;
+  color: white;
+}
+
+.nuclear-status::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.nuclear-status.active::before {
+  animation: statusShine 3s ease-in-out infinite;
+}
+
+.nuclear-status:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.03) translateY(-2px);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 0 20px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes statusShine {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.nuclear-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.nuclear-controls input[type="number"] {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 12px 16px;
+  width: 120px;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s ease, border-color 0.4s ease, text-shadow 0.4s ease;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.nuclear-controls input[type="number"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nuclear-controls input[type="number"]:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.2),
+    0 3px 6px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.nuclear-controls input[type="number"]:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.7);
+  outline: none;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 8px 16px rgba(0, 0, 0, 0.25),
+    0 4px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 0 0 4px rgba(255, 255, 255, 0.3),
+    0 0 25px rgba(255, 255, 255, 0.3);
+  animation: inputPulse 2s ease-in-out infinite;
+}
+
+.nuclear-controls input[type="number"]:focus::before {
+  left: 100%;
+  animation: inputShine 1.5s ease-in-out infinite;
+}
+
+.nuclear-controls input[type="number"]::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+@keyframes inputPulse {
+  0%, 100% {
+    box-shadow: 
+      0 8px 16px rgba(0, 0, 0, 0.25),
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+      0 0 0 4px rgba(255, 255, 255, 0.3),
+      0 0 25px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 8px 16px rgba(0, 0, 0, 0.25),
+      0 4px 8px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+      0 0 0 4px rgba(255, 255, 255, 0.4),
+      0 0 35px rgba(255, 255, 255, 0.4);
+  }
+}
+
+@keyframes inputShine {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.rules-list, .breaks-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.rule-item, .break-item {
+  background: var(--container-bg);
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.rule-item::before, .break-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.rule-item:hover, .break-item:hover {
+  transform: translateY(-2px) translateX(4px);
+  box-shadow: 
+    0 6px 12px rgba(0, 0, 0, 0.12),
+    0 3px 6px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(102, 126, 234, 0.2);
+  background: var(--section-bg);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.rule-item:hover::before, .break-item:hover::before {
+  left: 100%;
+}
+
+.rule-info {
+  flex: 1;
+}
+
+.rule-domain {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.rule-type {
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.rule-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.break-info {
+  flex: 1;
+}
+
+.break-domain {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.break-time {
+  font-size: 12px;
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-style: italic;
+  transition: color 0.3s ease;
+}
+
+/* Theme Toggle Switch */
+.theme-toggle {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.theme-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.theme-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--section-bg);
+  border: 2px solid var(--primary-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 8px var(--btn-primary-glow);
+}
+
+.theme-slider:hover {
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 0 15px var(--btn-primary-glow),
+    0 0 25px var(--btn-primary-glow);
+  transform: scale(1.05);
+}
+
+.theme-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 2px;
+  bottom: 2px;
+  background-color: var(--primary-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 8px var(--btn-primary-glow);
+}
+
+.theme-toggle input:checked + .theme-slider:before {
+  transform: translateX(30px);
+}
+
+.theme-icon {
+  font-size: 16px;
+  z-index: 1;
+  transition: opacity 0.3s;
+}
+
+.theme-toggle input:not(:checked) + .theme-slider .theme-icon:first-child {
+  opacity: 1;
+}
+
+.theme-toggle input:not(:checked) + .theme-slider .theme-icon:last-child {
+  opacity: 0.3;
+}
+
+.theme-toggle input:checked + .theme-slider .theme-icon:first-child {
+  opacity: 0.3;
+}
+
+.theme-toggle input:checked + .theme-slider .theme-icon:last-child {
+  opacity: 1;
+}

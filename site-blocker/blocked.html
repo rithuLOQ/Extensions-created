@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocked</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .blocked-container {
+      background: white;
+      border-radius: 20px;
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 500px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .mode-info {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="blocked-container">
+    <div class="icon">🚫</div>
+    <h1>Site Blocked</h1>
+    <p id="blocked-message">This site has been blocked by Site Blocker to help you stay focused.</p>
+    <div class="mode-info" id="mode-info"></div>
+    <a href="#" class="button" id="go-back">Go Back</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+    const url = params.get('url');
+    const domain = params.get('domain');
+
+    const messageEl = document.getElementById('blocked-message');
+    const modeInfoEl = document.getElementById('mode-info');
+    const goBackBtn = document.getElementById('go-back');
+
+    if (mode === 'nuclear') {
+      messageEl.textContent = 'Nuclear Mode is active! All distracting sites are blocked.';
+      modeInfoEl.textContent = 'Stay focused and get things done!';
+    } else if (mode === 'blocked') {
+      messageEl.textContent = `${domain} has been blocked.`;
+      modeInfoEl.textContent = 'You can schedule a timed break from the extension popup.';
+    }
+
+    goBackBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.history.back();
+    });
+  </script>
+</body>
+</html>
+

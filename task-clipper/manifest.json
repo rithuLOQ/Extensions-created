@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Universal Task Clipper",
+  "version": "1.0.0",
+  "description": "Quickly create tasks in Todoist, ClickUp, Trello, and more from any webpage",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "tabs",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon.png",
+      "48": "icons/icon.png",
+      "128": "icons/icon.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon.png",
+    "48": "icons/icon.png",
+    "128": "icons/icon.png"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
+

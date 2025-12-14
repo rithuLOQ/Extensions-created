@@ -1,0 +1,27 @@
+{
+  "name": "productivity-extensions-suite",
+  "version": "1.0.0",
+  "description": "A comprehensive suite of productivity browser extensions",
+  "scripts": {
+    "build": "npm run build:all",
+    "build:all": "npm run build:blocker && npm run build:tabmanager && npm run build:clipper && npm run build:pomodoro",
+    "build:blocker": "echo 'Building Site Blocker...'",
+    "build:tabmanager": "echo 'Building Tab Manager...'",
+    "build:clipper": "echo 'Building Task Clipper...'",
+    "build:pomodoro": "echo 'Building Pomodoro Timer...'",
+    "watch": "echo 'Watch mode - use extension reloader for development'"
+  },
+  "keywords": [
+    "browser-extension",
+    "productivity",
+    "focus",
+    "time-management",
+    "task-management"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
+

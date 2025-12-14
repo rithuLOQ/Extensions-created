@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Blocker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>🚫 Site Blocker</h1>
+        <label class="theme-toggle">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="theme-slider">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-icon">☀️</span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Nuclear Mode Section -->
+    <section class="nuclear-section">
+      <h2>Nuclear Option</h2>
+      <div id="nuclear-status" class="nuclear-status"></div>
+      <div class="nuclear-controls">
+        <input type="number" id="nuclear-minutes" placeholder="Minutes" min="1" max="480" value="60">
+        <button id="nuclear-enable" class="btn btn-danger">Activate Nuclear Mode</button>
+        <button id="nuclear-disable" class="btn btn-secondary" style="display: none;">Deactivate</button>
+      </div>
+    </section>
+
+    <!-- Add Rule Section -->
+    <section class="add-rule-section">
+      <h2>Add Blocking Rule</h2>
+      <div class="form-group">
+        <input type="text" id="domain-input" placeholder="example.com" class="input">
+      </div>
+      <button id="add-rule-btn" class="btn btn-primary">Block Site</button>
+    </section>
+
+    <!-- Active Rules Section -->
+    <section class="rules-section collapsible-section">
+      <div class="section-header" id="rules-header">
+        <h2>Active Rules</h2>
+        <button class="collapse-toggle" aria-label="Toggle rules">
+          <span class="arrow-icon">▶</span>
+        </button>
+      </div>
+      <div class="section-content" id="rules-content">
+        <div id="rules-list" class="rules-list"></div>
+      </div>
+    </section>
+
+    <!-- Active Breaks Section -->
+    <section class="breaks-section collapsible-section">
+      <div class="section-header" id="breaks-header">
+        <h2>Active Breaks</h2>
+        <button class="collapse-toggle" aria-label="Toggle breaks">
+          <span class="arrow-icon">▶</span>
+        </button>
+      </div>
+      <div class="section-content" id="breaks-content">
+        <div id="breaks-list" class="breaks-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
